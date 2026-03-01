@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zaiqa-e-Swat Menu - Delicious food delivered to you in Matta, Swat.">
+    <title>Zaiqa-e-Swat - Matta, Swat</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Include FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">Zaiqa<span>-e-Swat</span></div>
+        <div class="header-right">
+            <div class="location" onclick="document.getElementById('location').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-map-marker-alt"></i> Matta, Swat
+            </div>
+            <div class="cart-icon-btn" id="open-cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="animate-text">Delicious Food,<br>Delivered to You.</h1>
+            <p class="animate-text-delay">Experience the best taste in Matta Swat. We specialize in Pirzi (Pizza) and Fast Food.</p>
+            <div class="hero-buttons animate-text-delay-2">
+                <button class="menu-btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">View Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="instruction-text">Tap on items to add them to your cart.</p>
+        </div>
+        
+        <div id="menu-container" class="menu-container">
+            <!-- Menu items will be injected here via Javascript -->
+        </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="location" class="location-section visible">
+        <div class="location-container">
+            <div class="location-info">
+                <h2 class="section-title">Visit Us</h2>
+                <p>Humara restaurant Matta, Swat mein waqay hai. Aap humein kisi bhi waqt visit kar sakte hain ya online order kar sakte hain.</p>
+                <div class="contact-details">
+                    <p><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +92 3XX XXXXXXX</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> info@zaiqaeswat.com</p>
+                    <p><i class="fas fa-clock"></i> <strong>Timings:</strong> 11:00 AM - 1:00 AM</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <!-- Embed Google Maps for Matta, Swat -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3298.665985852504!2d72.33824147625121!3d35.03576666874011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dcaf38018e612f%3A0xcda6b08e5c3c0de4!2sMatta%2C%20Swat%2C%20Khyber%20Pakhtunkhwa%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" id="close-cart-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">Rs 0</span>
+            </div>
+            <div class="cart-total">
+                <span>Delivery:</span>
+                <span id="cart-delivery">Rs 0</span>
+            </div>
+            <div class="cart-total grand-total">
+                <span>Total:</span>
+                <span id="cart-grand-total">Rs 0</span>
+            </div>
+            <button class="checkout-btn" id="proceed-checkout-btn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Complete Your Order</h2>
+                <button class="close-checkout" id="close-checkout-btn"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="checkout-body">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="cust-name" placeholder="Ali Khan" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="cust-phone" placeholder="03XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <textarea id="cust-address" placeholder="Matta Bazar, Near Main Chowk, Swat..." rows="3" required></textarea>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="Cash on Delivery" checked>
+                            <div class="option-content">
+                                <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="EasyPaisa">
+                            <div class="option-content">
+                                <i class="fas fa-mobile-alt"></i> EasyPaisa
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="Bank Transfer">
+                            <div class="option-content">
+                                <i class="fas fa-university"></i> Bank Transfer
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Payment Details (Hidden by default) -->
+                    <div class="payment-details-box" id="payment-details-box" style="display: none;">
+                        <p class="warning-text"><i class="fas fa-info-circle"></i> Please transfer the amount and share the screenshot on WhatsApp.</p>
+                        <div id="dynamic-payment-info"></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="checkout-footer">
+                <button class="whatsapp-btn" id="send-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2>Zaiqa-e-Swat</h2>
+            <p>Providing the highest quality food delivery in Matta, Swat.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Zaiqa-e-Swat. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
